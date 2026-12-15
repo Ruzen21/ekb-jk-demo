@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Заявки из чатов ЖК Екатеринбурга — Демо-витрина</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #F4F6F8;
+      color: #14161B;
+      line-height: 1.5;
+      padding: 24px 16px 64px;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    .hero {
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      border-radius: 18px;
+      padding: 26px 26px 22px;
+      margin-bottom: 16px;
+    }
+    .eyebrow {
+      display: inline-block;
+      background: #ECFDF5;
+      color: #065F46;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .sub { color: #4B5563; font-size: 15px; max-width: 680px; margin-bottom: 18px; }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .kpi {
+      background: #F9FAFB;
+      border: 1px solid #ECEEF2;
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .kpi-label { font-size: 12px; color: #6B7280; font-weight: 600; }
+    .kpi-val { font-size: 20px; font-weight: 800; margin-top: 2px; }
+    .hero-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid #F1F3F5;
+      font-size: 13px;
+      color: #6B7280;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #14161B;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn:hover { background: #2B303A; }
+    .btn.primary { background: #2563EB; }
+    .btn.primary:hover { background: #1D4ED8; }
+    .pill-note {
+      background: #F3F4F6;
+      color: #374151;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .chip {
+      background: #FFFFFF;
+      border: 1px solid #D1D5DB;
+      color: #14161B;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.active { background: #14161B; color: #FFFFFF; border-color: #14161B; }
+    .search {
+      width: 100%;
+      padding: 11px 15px;
+      border: 1px solid #D1D5DB;
+      border-radius: 12px;
+      font-size: 14px;
+      background: #FFFFFF;
+      margin-bottom: 16px;
+      outline: none;
+    }
+    .search:focus { border-color: #14161B; }
+    .list { display: grid; gap: 12px; margin-bottom: 24px; }
+    .card {
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .badge {
+      display: inline-block;
+      background: #EEF2FF;
+      color: #1E40AF;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .chat-info { color: #6B7280; font-size: 13px; font-weight: 500; }
+    .summary { font-size: 15px; font-weight: 700; margin-bottom: 8px; color: #111827; }
+    .msg {
+      background: #F9FAFB;
+      border: 1px solid #ECEEF2;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 14px;
+      white-space: pre-wrap;
+      margin-bottom: 10px;
+    }
+    .locked {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #6B7280;
+    }
+    .lock-pill {
+      background: #F3F4F6;
+      color: #374151;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .how {
+      background: #FFFFFF;
+      border: 1px solid #E5E7EB;
+      border-radius: 16px;
+      padding: 20px 22px;
+    }
+    .how h2 { font-size: 17px; font-weight: 700; margin-bottom: 10px; }
+    .how ul { padding-left: 18px; display: grid; gap: 7px; font-size: 14px; color: #374151; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div class="eyebrow">Демо-витрина · Екатеринбург · Обновлено 16.12.2026</div>
+      <h1>Живые заявки из чатов ЖК Екатеринбурга</h1>
+      <p class="sub">Бот круглосуточно отслеживает домовые чаты и новостройки, отсеивает рекламу через ИИ и присылает в Telegram только реальные запросы жильцов. Ниже — живой срез за последние дни (контакты скрыты для демо).</p>
+
+      <div class="kpi-row">
+        <div class="kpi">
+          <div class="kpi-label">Чатов ЖК в мониторинге</div>
+          <div class="kpi-val">51</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Заявок в срезе</div>
+          <div class="kpi-val">16</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Лимит на одну нишу</div>
+          <div class="kpi-val">2–3 мастера</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Подписка</div>
+          <div class="kpi-val">3 000 ₽/мес</div>
+        </div>
+      </div>
+
+      <div class="hero-foot">
+        <span>Выберите вашу нишу ниже, чтобы посмотреть реальные сообщения жильцов</span>
+        <a class="btn primary" href="https://t.me/parser_jk_bot" target="_blank">Посмотреть пример в Telegram-боте →</a>
+      </div>
+    </div>
+
+    <div class="chips" id="chips"></div>
+    <input class="search" id="search" type="text" placeholder="Поиск по тексту заявки или названию ЖК...">
+    <div class="list" id="list"></div>
+
+    <div class="how">
+      <h2>Как работает подписка</h2>
+      <ul>
+        <li>Как только жилец в одном из 51 чатов пишет «посоветуйте мастера по...», бот за несколько минут присылает вам сообщение прямо в Telegram.</li>
+        <li>В рабочей подписке в каждом уведомлении есть имя, @ник жильца и прямая ссылка на сообщение в чате — вы пишете первым, без комиссий и посредников.</li>
+        <li>На каждую нишу в Екатеринбурге подключаю максимум 2–3 мастеров, чтобы не было толкучки.</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    const leads = [{"niche": "renovation", "niche_label": "Ремонт квартир / плитка / отделка", "chat_title": "Чат Берёзовский ГО", "area": "Берёзовский", "date_str": "15.12 22:29", "summary": "Покраска стен в гараже (2 человека по 5 000 ₽)", "text": "Добрый день! Требуется помощь с покраской стен в гараже. Ищу двух человек, каждому по 5к на руки."}, {"niche": "electric_plumbing", "niche_label": "Электрик / сантехник / муж на час", "chat_title": "ЧАТ Арамиль_Инфо", "area": "Арамиль", "date_str": "15.12 19:55", "summary": "Полное ТО и диагностика отопления/котла в частном доме", "text": "Здравствуйте! Нужно провести полное техническое обслуживание системы отопления частного дома перед зимой. Что необходимо проверить и сделать: 1. Диагностика котла и настройка режимов работы. 2. Проверка давления в системе отопления. 3. Проверка расширительного бака. 4. Проверка циркуляционного насоса. 5. Проверка и очистка фильтров. 6. Проверка герметичности всех соединений. 7. Проверка и развоздушивание радиаторов при необходимости. 8. Проверка равномерности прогрева всех батарей. 9. Проверка автоматики и безопасности котла. 10. Проверка дымохода и газовой части в рамках вашей компетенции. Нужна полная диагностика с устранением выявленных неисправностей и настройкой системы. Есть тут кто может проверит все?"}, {"niche": "renovation", "niche_label": "Ремонт квартир / плитка / отделка", "chat_title": "ЖК Азина, 16 СОСЕДИ, Екатеринбург", "area": "Центр / Вокзальный", "date_str": "15.12 15:29", "summary": "Нужны контакты мастера на тёплый пол на балконе", "text": "А дайте контакты мастера на будущее, я тоже хочу теплый пол на балконе"}, {"niche": "furniture", "niche_label": "Мебель / кухни / сборка", "chat_title": "Наш «Солнечный» Екб / Чат", "area": "Солнечный", "date_str": "15.12 14:54", "summary": "Ищет мебельщиков, нужен шкаф", "text": "Здравствуйте! Подскажите, пожалуйста ,мебельщиков приличных.нужен шкаф"}, {"niche": "renovation", "niche_label": "Ремонт квартир / плитка / отделка", "chat_title": "ЖК Азина, 16 СОСЕДИ, Екатеринбург", "area": "Центр / Вокзальный", "date_str": "15.12 14:40", "summary": "Укладка плитки на лоджии 2,5 м² (предложили за 20к)", "text": "Соседи, кому делали местные строители плитку на лоджию? Сколько взяли? Можно в лс Мне ща лоджию 2,5 квадрата предложили сделать за 20к. Все материалы у них есть"}, {"niche": "ceilings", "niche_label": "Натяжные потолки", "chat_title": "ЖК Азина, 16 СОСЕДИ, Екатеринбург", "area": "Центр / Вокзальный", "date_str": "15.12 09:50", "summary": "Нужен натяжной потолок в санузле", "text": "Ольга, здравствуйте. Мне нужен потолок в санузле. Вроде есть мастер. Вам когда нужно?"}, {"niche": "cleaning", "niche_label": "Клининг / химчистка / окна", "chat_title": "Академический Чат", "area": "Академический", "date_str": "14.12 17:02", "summary": "Ищет клининговую компанию (объём на ~3 человек)", "text": "Соседи, кто-то знает адекватную клининг-контору? (желательно именно контору, так как задач примерно на трёх человек и маленькая хрупкая одиночка тут явно не справится) Спасибо!"}, {"niche": "furniture", "niche_label": "Мебель / кухни / сборка", "chat_title": "ЖК Азина, 16 СОСЕДИ, Екатеринбург", "area": "Центр / Вокзальный", "date_str": "13.12 20:15", "summary": "Ищет сборщиков кухонь", "text": "Соседи, добрый вечер! Есть сборщики кухонь?"}, {"niche": "electric_plumbing", "niche_label": "Электрик / сантехник / муж на час", "chat_title": "ЖК Азина, 16 СОСЕДИ, Екатеринбург", "area": "Центр / Вокзальный", "date_str": "13.12 17:02", "summary": "Нужен электрик: увеличить количество розеток", "text": "Соседи, кто то уже делал электрику? Без замены проводки есть возможность увеличить количество розеток? Какое сечение у кабеля?"}, {"niche": "electric_plumbing", "niche_label": "Электрик / сантехник / муж на час", "chat_title": "Косулино честный чат", "area": "Косулино", "date_str": "12.12 18:14", "summary": "Ищет электрика в Косулино", "text": "Вечер добрый👋Электрики в чате есть?"}, {"niche": "renovation", "niche_label": "Ремонт квартир / плитка / отделка", "chat_title": "Шаумяна, 6 ЖК Южные кварталы. Соседи", "area": "Автовокзал / Юг-Центр", "date_str": "12.12 10:34", "summary": "Ищет мастеров на ремонт студии 32 м²", "text": "Кто ни буть есть из 9 секции, студия 32 квадрата? Начинали делать ремонт? Либо может кого посоветовать?"}, {"niche": "ceilings", "niche_label": "Натяжные потолки", "chat_title": "ЖК Азина, 16 СОСЕДИ, Екатеринбург", "area": "Центр / Вокзальный", "date_str": "11.12 22:56", "summary": "Нужен натяжной потолок в санузле", "text": "Мне тоже потолок нужен, поддерживаю вас"}, {"niche": "ceilings", "niche_label": "Натяжные потолки", "chat_title": "ЖК Азина, 16 СОСЕДИ, Екатеринбург", "area": "Центр / Вокзальный", "date_str": "11.12 22:32", "summary": "Ищет мастера по натяжным потолкам (готовы объединиться с соседями)", "text": "Соседи кто потолки будет делать? Я подумала, может если объединиться, они дешевле возьмут) очень много хотят за потолок в санузле"}, {"niche": "furniture", "niche_label": "Мебель / кухни / сборка", "chat_title": "Шаумяна, 6 ЖК Южные кварталы. Соседи", "area": "Автовокзал / Юг-Центр", "date_str": "11.12 11:34", "summary": "Ищет мебельщиков на шкаф-купе и гардеробную", "text": "Соседи привет, можете порекомендовать мебельщиков? интересует именно шкафы купе, гардеробные"}, {"niche": "ceilings", "niche_label": "Натяжные потолки", "chat_title": "ЖК РУСЬ Жильцы", "area": "Екатеринбург", "date_str": "11.12 08:27", "summary": "Ищет хорошего мастера по натяжным потолкам", "text": "Добрый день. Поделитесь контактом хорошего мастера натяжных потолков, пожалуйста"}, {"niche": "furniture", "niche_label": "Мебель / кухни / сборка", "chat_title": "Академический Чат", "area": "Академический", "date_str": "10.12 22:52", "summary": "Нужен мастер по ремонту дверей шкафа-купе", "text": "Соседи , доброго вечера Может кто то сможет посоветовать мастера по ремонту шкафов купе , перестали двери плавно передвигаться , застревают . 🙏"}];
+    const niches = {"electric_plumbing": "Электрик / сантехник / муж на час", "ceilings": "Натяжные потолки", "renovation": "Ремонт квартир / плитка / отделка", "cleaning": "Клининг / химчистка / окна", "furniture": "Мебель / кухни / сборка"};
+    let activeNiche = 'all';
+
+    const chipsEl = document.getElementById('chips');
+    const listEl = document.getElementById('list');
+    const searchEl = document.getElementById('search');
+
+    function esc(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function renderChips() {
+      const counts = {};
+      for (const l of leads) counts[l.niche] = (counts[l.niche] || 0) + 1;
+      const items = [['all', 'Все (' + leads.length + ')']];
+      for (const [k, label] of Object.entries(niches)) {
+        items.push([k, label + ' (' + (counts[k] || 0) + ')']);
+      }
+      chipsEl.innerHTML = items.map(([k, txt]) =>
+        `<button class="chip ${activeNiche === k ? 'active' : ''}" data-k="${k}">${esc(txt)}</button>`
+      ).join('');
+      chipsEl.querySelectorAll('.chip').forEach(btn => {
+        btn.onclick = () => { activeNiche = btn.dataset.k; renderChips(); renderList(); };
+      });
+    }
+
+    function renderList() {
+      const q = searchEl.value.toLowerCase().trim();
+      const filtered = leads.filter(l => {
+        if (activeNiche !== 'all' && l.niche !== activeNiche) return false;
+        if (!q) return true;
+        return (l.text || '').toLowerCase().includes(q)
+          || (l.chat_title || '').toLowerCase().includes(q)
+          || (l.summary || '').toLowerCase().includes(q);
+      });
+      if (!filtered.length) {
+        listEl.innerHTML = '<div class="card" style="text-align:center;color:#6B7280;">По этому фильтру заявок пока нет.</div>';
+        return;
+      }
+      listEl.innerHTML = filtered.map(l => `
+        <div class="card">
+          <div class="card-head">
+            <span class="badge">${esc(l.niche_label)}</span>
+            <span class="chat-info">${esc(l.chat_title)} · ${esc(l.date_str)}</span>
+          </div>
+          ${l.summary ? `<div class="summary">${esc(l.summary)}</div>` : ''}
+          <div class="msg">${esc(l.text)}</div>
+          <div class="locked">
+            <span class="lock-pill">Автор и ссылка скрыты в демо</span>
+            <span>В рабочей подписке приходит сразу в Telegram</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    searchEl.oninput = renderList;
+    renderChips();
+    renderList();
+  </script>
+</body>
+</html>
