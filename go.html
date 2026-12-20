@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Заявки из чатов ЖК в Telegram</title>
+  <style>
+    * { box-sizing: border-box; font-style: normal; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #F4F6F9;
+      color: #14161B;
+      display: flex;
+      min-height: 100vh;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .box {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 16px;
+      max-width: 420px;
+      width: 100%;
+      padding: 28px 24px;
+      text-align: center;
+    }
+    .tag {
+      display: inline-block;
+      background: #ECFDF5;
+      color: #065F46;
+      border: 1px solid #A7F3D0;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+    p {
+      font-size: 14px;
+      color: #475569;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      background: #1D4ED8;
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 14px 18px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+    .sub {
+      display: block;
+      font-size: 12.5px;
+      color: #64748B;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <span class="tag" id="cityTag">Прямые заказы от жильцов ЖК</span>
+    <h1>Открываем бота в Telegram</h1>
+    <p>Если приложение не открылось само за пару секунд, нажмите синюю кнопку ниже.</p>
+    <a id="deepBtn" class="btn" href="tg://resolve?domain=parser_jk_bot&start=ekb">Открыть в приложении Telegram</a>
+    <a id="webBtn" class="sub" href="https://t.me/parser_jk_bot?start=ekb">Открыть через веб-версию t.me</a>
+  </div>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var rawCity = (params.get("city") || "").toLowerCase();
+      var city = rawCity === "chel" ? "chel" : "ekb";
+      var ref = (params.get("ref") || "").trim();
+      var rawUtm = (params.get("start") || params.get("utm") || "").trim();
+      var cleanUtm = /^[A-Za-z0-9_-]{1,60}$/.test(rawUtm) ? rawUtm : "";
+
+      var startParam = city;
+      if (cleanUtm) {
+        var low = cleanUtm.toLowerCase();
+        if (low === "chel" || low.indexOf("chel_") === 0 || low.indexOf("chel-") === 0) {
+          city = "chel";
+          startParam = cleanUtm;
+        } else if (low === "ekb" || low.indexOf("ekb_") === 0 || low.indexOf("ekb-") === 0 || low.indexOf("ref_") === 0) {
+          if (low.indexOf("ref_") === 0 && low.indexOf("_chel") > 0) city = "chel";
+          startParam = cleanUtm;
+        } else {
+          startParam = city + "_" + cleanUtm;
+        }
+      } else if (ref && /^\d+$/.test(ref)) {
+        startParam = "ref_" + ref + "_" + city;
+      }
+
+      var deep = "tg://resolve?domain=parser_jk_bot&start=" + startParam;
+      var web = "https://t.me/parser_jk_bot?start=" + startParam;
+      document.getElementById("deepBtn").href = deep;
+      document.getElementById("webBtn").href = web;
+      document.getElementById("cityTag").textContent = city === "chel"
+        ? "Челябинск • Заявки из чатов ЖК"
+        : "Екатеринбург • Заявки из чатов ЖК";
+      setTimeout(function () { window.location.href = deep; }, 120);
+    })();
+  </script>
+</body>
+</html>

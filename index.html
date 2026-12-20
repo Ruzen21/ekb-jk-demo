@@ -3,23 +3,32 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Заявки из чатов ЖК, групп ВК и MAX Екатеринбурга · Демо-витрина</title>
+  <title>Заявки из чатов ЖК, групп ВК и MAX · Екатеринбург и Челябинск</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; font-style: normal; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: #F4F6F8;
       color: #14161B;
       line-height: 1.5;
       padding: 24px 16px 64px;
+      -webkit-font-smoothing: antialiased;
     }
     .wrap { max-width: 960px; margin: 0 auto; }
     .hero {
       background: #FFFFFF;
       border: 1px solid #E5E7EB;
       border-radius: 18px;
-      padding: 26px 26px 22px;
+      padding: 24px 26px 22px;
       margin-bottom: 16px;
+    }
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 13px;
     }
     .eyebrow {
       display: inline-block;
@@ -27,15 +36,36 @@
       color: #065F46;
       font-size: 12px;
       font-weight: 700;
-      padding: 4px 11px;
+      padding: 5px 12px;
       border-radius: 999px;
-      margin-bottom: 12px;
+      max-width: 100%;
     }
-    h1 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 8px; }
-    .sub { color: #4B5563; font-size: 15px; max-width: 680px; margin-bottom: 18px; }
+    .city-tabs {
+      display: inline-flex;
+      background: #F3F4F6;
+      padding: 3px;
+      border-radius: 11px;
+      gap: 3px;
+    }
+    .city-tab {
+      border: none;
+      background: transparent;
+      color: #4B5563;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+    .city-tab.active {
+      background: #14161B;
+      color: #FFFFFF;
+    }
+    h1 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; margin-bottom: 13px; }
+    .sub { color: #4B5563; font-size: 15px; max-width: 720px; margin-bottom: 18px; }
     .kpi-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 10px;
       margin-bottom: 18px;
     }
@@ -44,6 +74,7 @@
       border: 1px solid #ECEEF2;
       border-radius: 12px;
       padding: 12px 14px;
+      min-width: 0;
     }
     .kpi-label { font-size: 12px; color: #6B7280; font-weight: 600; }
     .kpi-val { font-size: 20px; font-weight: 800; margin-top: 2px; }
@@ -67,23 +98,15 @@
       color: #FFFFFF;
       border: none;
       border-radius: 10px;
-      padding: 10px 16px;
+      padding: 11px 17px;
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 700;
       text-decoration: none;
       cursor: pointer;
     }
     .btn:hover { background: #2B303A; }
     .btn.primary { background: #2563EB; }
     .btn.primary:hover { background: #1D4ED8; }
-    .pill-note {
-      background: #F3F4F6;
-      color: #374151;
-      padding: 7px 12px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 600;
-    }
     .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
     .chip {
       background: #FFFFFF;
@@ -115,6 +138,7 @@
       border: 1px solid #E5E7EB;
       border-radius: 14px;
       padding: 16px 18px;
+      min-width: 0;
     }
     .card-head {
       display: flex;
@@ -122,7 +146,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
     .badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
     .badge {
@@ -146,7 +170,7 @@
     .src-vk { background: #EBF3FF; color: #0066CC; }
     .src-max { background: #F3E8FF; color: #6D28D9; }
     .chat-info { color: #6B7280; font-size: 13px; font-weight: 500; }
-    .summary { font-size: 15px; font-weight: 700; margin-bottom: 8px; color: #111827; }
+    .summary { font-size: 15px; font-weight: 700; margin-bottom: 10px; color: #111827; }
     .msg {
       background: #F9FAFB;
       border: 1px solid #ECEEF2;
@@ -182,15 +206,19 @@
     }
     .how h2 { font-size: 17px; font-weight: 700; margin-bottom: 10px; }
     .how ul { padding-left: 18px; display: grid; gap: 7px; font-size: 14px; color: #374151; }
+    @media (max-width: 720px) {
+      .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+    }
     @media (max-width: 600px) {
       body { padding: 14px 12px 48px; }
       .hero { padding: 18px 16px 16px; border-radius: 14px; }
-      h1 { font-size: 20px; line-height: 1.25; }
+      .city-tabs { width: 100%; }
+      .city-tab { flex: 1; text-align: center; padding: 8px 10px; }
+      h1 { font-size: 20px; }
       .sub { font-size: 14px; margin-bottom: 14px; }
-      .kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
       .kpi { padding: 10px 12px; }
       .kpi-label { font-size: 11px; }
-      .kpi-val { font-size: 16px; }
+      .kpi-val { font-size: 17px; }
       .btn.primary { width: 100%; justify-content: center; }
       .chip { padding: 6px 12px; font-size: 12px; }
       .card { padding: 14px; }
@@ -202,33 +230,39 @@
 <body>
   <div class="wrap">
     <div class="hero">
-      <div class="eyebrow">Демо-витрина · Екатеринбург · Обновлено 17.12.2026</div>
-      <h1>Живые заявки из чатов ЖК, групп ВК и MAX Екатеринбурга</h1>
-      <p class="sub">Бот круглосуточно отслеживает домовые чаты новостроек, открытые группы ВК и чаты MAX, отсеивает рекламу через ИИ и присылает в Telegram только реальные запросы. Ниже свежий срез за последние дни (контакты скрыты для демо).</p>
+      <div class="top-bar">
+        <div class="eyebrow">Демо-витрина · Екатеринбург и Челябинск · 329 источников 24/7 · Обновлено 20.12.2026</div>
+        <div class="city-tabs" id="cityTabs" ></div>
+      </div>
+      <h1 id="heroTitle">Живые заявки из чатов ЖК, групп ВК и MAX Екатеринбурга</h1>
+      <p class="sub">Бот круглосуточно читает домовые чаты новостроек, открытые районные группы ВК и чаты MAX, убирает рекламу и вакансии через ИИ и присылает в Telegram только реальные заказы жильцов. Ниже свежий срез из базы (контакты авторов скрыты для демо).</p>
 
       <div class="kpi-row">
         <div class="kpi">
-          <div class="kpi-label">Источников в мониторинге</div>
-          <div class="kpi-val">151</div>
-          <div class="kpi-sub">96 TG · 44 ВК · 11 MAX</div>
+          <div class="kpi-label" id="kpiSrcLabel">Источников в Екатеринбурге</div>
+          <div class="kpi-val" id="kpiSrcVal">160</div>
+          <div class="kpi-sub" id="kpiSrcSub">100 TG · 49 ВК · 11 MAX</div>
         </div>
         <div class="kpi">
-          <div class="kpi-label">Заявок в срезе</div>
-          <div class="kpi-val">20</div>
+          <div class="kpi-label">Всего в работе 24/7</div>
+          <div class="kpi-val">329</div>
+          <div class="kpi-sub">Екб 160 · Чел 169</div>
         </div>
         <div class="kpi">
           <div class="kpi-label">Лимит на одну нишу</div>
           <div class="kpi-val">1–2 мастера</div>
+          <div class="kpi-sub">в каждом городе</div>
         </div>
         <div class="kpi">
           <div class="kpi-label">Подписка</div>
-          <div class="kpi-val">от 3 000 ₽/мес</div>
+          <div class="kpi-val">3 000 ₽/мес</div>
+          <div class="kpi-sub">+2 000 ₽ доп. ниша</div>
         </div>
       </div>
 
       <div class="hero-foot">
-        <span>Выберите вашу нишу ниже, чтобы посмотреть реальные сообщения жильцов</span>
-        <a class="btn primary" href="https://t.me/parser_jk_bot" target="_blank">Посмотреть пример в Telegram-боте →</a>
+        <span>Выберите нишу ниже или откройте примеры и живой тест прямо в боте</span>
+        <a class="btn primary" id="botCta" href="https://t.me/parser_jk_bot?start=ekb_demo" target="_blank" rel="noopener">Открыть примеры в @parser_jk_bot →</a>
       </div>
     </div>
 
@@ -237,20 +271,31 @@
     <div class="list" id="list"></div>
 
     <div class="how">
-      <h2>Как работает подписка</h2>
+      <h2>Как устроена работа</h2>
       <ul>
-        <li>Как только человек в одном из 96 чатов ЖК, 44 групп ВК и 11 чатов MAX пишет «посоветуйте мастера по...» или ищет исполнителя, бот за несколько минут присылает вам сообщение прямо в Telegram.</li>
-        <li>В рабочей подписке в каждом уведомлении есть имя, @ник или профиль автора и прямая ссылка на пост. Вы пишете первым, без комиссий и посредников.</li>
-        <li>На каждую нишу в Екатеринбурге подключаю максимум 1–2 мастеров, чтобы не было толкучки.</li>
+        <li id="howSources">Как только человек в одном из 160 подключённых чатов и групп ищет мастера или просит контакт по рекомендации, бот за пару минут присылает карточку заказа вам в Telegram.</li>
+        <li>В рабочей подписке в каждом уведомлении открыты имя, ник или профиль автора и прямая ссылка на исходное сообщение. Вы связываетесь с жильцом напрямую, без комиссий за отклик.</li>
+        <li id="howLimit">На одно направление в городе подключается максимум 1–2 мастера, чтобы исполнители не толкались за один заказ.</li>
       </ul>
     </div>
   </div>
 
   <script>
-    const leads = [{"source": "tg", "niche": "electric_plumbing", "niche_label": "Электрик / сантехник / тёплый пол / муж на час", "chat_title": "ЖК «Парк столиц» | Екб", "area": "Автовокзал / Юг-Центр", "date_str": "17.12 16:33", "summary": "Ищет сантехника по рекомендации", "text": "Добрый день! Может кто то может порекомендовать грамотного сантехника?)"}, {"source": "vk", "niche": "electric_plumbing", "niche_label": "Электрик / сантехник / тёплый пол / муж на час", "chat_title": "Шабашка Екатеринбург Халтура Работа", "area": "Екатеринбург (заказы)", "date_str": "17.12 13:40", "summary": "Электромонтаж в квартире: 12 розеток", "text": "Требуется электромонтаж по квартире, 12 розеток, проводка, автоматы и т.д."}, {"source": "vk", "niche": "renovation", "niche_label": "Ремонт квартир / плитка / отделка", "chat_title": "Шабашка Екатеринбург Халтура Работа", "area": "Екатеринбург (заказы)", "date_str": "17.12 11:25", "summary": "Поклеить обои 25 м² и плинтуса", "text": "Кто сможет поклеить обои (25 кв.) и прибить плинтуса."}, {"source": "vk", "niche": "ceilings", "niche_label": "Натяжные потолки", "chat_title": "Шабашка Екатеринбург Халтура Работа", "area": "Екатеринбург (заказы)", "date_str": "16.12 19:10", "summary": "Натяжной потолок 18 м², серый глянец", "text": "Сделать натяжной потолок в каартире-студии.. примерно 18метров. Нужен серый глянец. Цена вопроса"}, {"source": "vk", "niche": "renovation", "niche_label": "Ремонт квартир / плитка / отделка", "chat_title": "Шабашка Екатеринбург Халтура Работа", "area": "Екатеринбург (заказы)", "date_str": "16.12 17:25", "summary": "Обшить стены гаража ламинатом", "text": "Кто сможет обшить стены внутри гаража 15м2 ламинатом б/у. Ваша цена за работу"}, {"source": "vk", "niche": "electric_plumbing", "niche_label": "Электрик / сантехник / тёплый пол / муж на час", "chat_title": "Шабашка Екатеринбург | Халтура | Работа", "area": "Екатеринбург (заказы)", "date_str": "16.12 17:17", "summary": "Собрать короб после сантехников", "text": "Нужно собрать короб после сантехников сколько будет стоить?"}, {"source": "vk", "niche": "renovation", "niche_label": "Ремонт квартир / плитка / отделка", "chat_title": "Шабашка Екатеринбург Халтура Работа", "area": "Екатеринбург (заказы)", "date_str": "16.12 14:45", "summary": "Укладка керамогранита 18 м² на пол", "text": "Положить керамогранит 400х400 18м2 по полу (коридор, кухня). Стоимость?"}, {"source": "vk", "niche": "furniture", "niche_label": "Мебель / кухни / сборка", "chat_title": "Халтура • Работа • Подработка • Екб", "area": "Екатеринбург (заказы)", "date_str": "16.12 13:56", "summary": "Повесить кухонный шкаф и шкаф для вещей", "text": "Мне нужно собрать и повесить один навесной кухонный шкаф (кухня сама собрана, нужен дополнительный шкаф) и шкаф для хранения вещей Сколько будет стоить работа?"}, {"source": "tg", "niche": "electric_plumbing", "niche_label": "Электрик / сантехник / тёплый пол / муж на час", "chat_title": "ЧАТ Арамиль_Инфо", "area": "Арамиль", "date_str": "15.12 19:55", "summary": "Полное ТО и диагностика отопления/котла в частном доме", "text": "Здравствуйте! Нужно провести полное техническое обслуживание системы отопления частного дома перед зимой. Что необходимо проверить и сделать: 1. Диагностика котла и настройка режимов работы. 2. Проверка давления в системе отопления. 3. Проверка расширительного бака. 4. Проверка циркуляционного насоса. 5. Проверка и очистка фильтров. 6. Проверка герметичности всех соединений. 7. Проверка и развоздушивание радиаторов при необходимости. 8. Проверка равномерности прогрева всех батарей. 9. Проверка автоматики и безопасности котла. 10. Проверка дымохода и газовой части в рамках вашей компетенции. Нужна полная диагностика с устранением выявленных неисправностей и настройкой системы. Есть тут кто может проверит все?"}, {"source": "tg", "niche": "renovation", "niche_label": "Ремонт квартир / плитка / отделка", "chat_title": "ЖК Азина, 16 СОСЕДИ, Екатеринбург", "area": "Центр / Вокзальный", "date_str": "15.12 15:29", "summary": "Нужны контакты мастера на тёплый пол на балконе", "text": "А дайте контакты мастера на будущее, я тоже хочу теплый пол на балконе"}, {"source": "tg", "niche": "furniture", "niche_label": "Мебель / кухни / сборка", "chat_title": "Наш «Солнечный» Екб / Чат", "area": "Солнечный", "date_str": "15.12 14:54", "summary": "Ищет мебельщиков, нужен шкаф", "text": "Здравствуйте! Подскажите, пожалуйста ,мебельщиков приличных.нужен шкаф"}, {"source": "tg", "niche": "renovation", "niche_label": "Ремонт квартир / плитка / отделка", "chat_title": "ЖК Азина, 16 СОСЕДИ, Екатеринбург", "area": "Центр / Вокзальный", "date_str": "15.12 14:40", "summary": "Укладка плитки на лоджии 2,5 м² (предложили 20к)", "text": "Соседи, кому делали местные строители плитку на лоджию? Сколько взяли? Можно в лс Мне ща лоджию 2,5 квадрата предложили сделать за 20к. Все материалы у них есть"}, {"source": "tg", "niche": "ceilings", "niche_label": "Натяжные потолки", "chat_title": "ЖК Азина, 16 СОСЕДИ, Екатеринбург", "area": "Центр / Вокзальный", "date_str": "15.12 09:50", "summary": "Нужен натяжной потолок в санузле", "text": "Ольга, здравствуйте. Мне нужен потолок в санузле. Вроде есть мастер. Вам когда нужно?"}, {"source": "tg", "niche": "cleaning", "niche_label": "Клининг / химчистка / окна", "chat_title": "Академический Чат", "area": "Академический", "date_str": "14.12 17:02", "summary": "Ищет клининг-бригаду примерно на 3 человек", "text": "Соседи, кто-то знает адекватную клининг-контору? (желательно именно контору, так как задач примерно на трёх человек и маленькая хрупкая одиночка тут явно не справится) Спасибо!"}, {"source": "tg", "niche": "furniture", "niche_label": "Мебель / кухни / сборка", "chat_title": "ЖК Азина, 16 СОСЕДИ, Екатеринбург", "area": "Центр / Вокзальный", "date_str": "13.12 20:15", "summary": "Ищет сборщика кухонь", "text": "Соседи, добрый вечер! Есть сборщики кухонь?"}, {"source": "tg", "niche": "electric_plumbing", "niche_label": "Электрик / сантехник / тёплый пол / муж на час", "chat_title": "ЖК Азина, 16 СОСЕДИ, Екатеринбург", "area": "Центр / Вокзальный", "date_str": "13.12 17:02", "summary": "Электрик: увеличить количество розеток без замены проводки", "text": "Соседи, кто то уже делал электрику? Без замены проводки есть возможность увеличить количество розеток? Какое сечение у кабеля?"}, {"source": "tg", "niche": "electric_plumbing", "niche_label": "Электрик / сантехник / тёплый пол / муж на час", "chat_title": "Косулино честный чат", "area": "Косулино", "date_str": "12.12 18:14", "summary": "Ищет электрика в Косулино", "text": "Вечер добрый👋Электрики в чате есть?"}, {"source": "tg", "niche": "renovation", "niche_label": "Ремонт квартир / плитка / отделка", "chat_title": "Шаумяна, 6 ЖК Южные кварталы. Соседи", "area": "Автовокзал / Юг-Центр", "date_str": "12.12 10:34", "summary": "Ремонт студии 32 м², просит контакты мастеров", "text": "Кто ни буть есть из 9 секции, студия 32 квадрата? Начинали делать ремонт? Либо может кого посоветовать?"}, {"source": "tg", "niche": "ceilings", "niche_label": "Натяжные потолки", "chat_title": "ЖК Азина, 16 СОСЕДИ, Екатеринбург", "area": "Центр / Вокзальный", "date_str": "11.12 22:56", "summary": "Нужен натяжной потолок в санузле (объединяется с соседями)", "text": "Мне тоже потолок нужен, поддерживаю вас"}, {"source": "tg", "niche": "ceilings", "niche_label": "Натяжные потолки", "chat_title": "ЖК Азина, 16 СОСЕДИ, Екатеринбург", "area": "Центр / Вокзальный", "date_str": "11.12 22:32", "summary": "Ищет мастера на натяжные потолки (объединение соседей)", "text": "Соседи кто потолки будет делать? Я подумала, может если объединиться, они дешевле возьмут) очень много хотят за потолок в санузле"}];
+    const cities = {"ekb": {"code": "ekb", "name": "Екатеринбург", "name_gen": "Екатеринбурга", "name_loc": "Екатеринбурге", "tg": 100, "vk": 49, "max": 11, "total": 160, "utm": "ekb_demo", "leads": [{"source": "vk", "niche": "renovation", "niche_label": "Ремонт квартир / плитка / отделка", "chat_title": "Халтура Екатеринбург | Работа", "area": "Екатеринбург (заказы)", "date_str": "20.12 17:29", "summary": "Ремонт комнаты и поклейка обоев", "text": "Нужен небольшой ремонт в комнате 13,5 метров,частично поклеить обои.Данилы Зверева 24.Ваши предложения. Цена #х_ремонт"}, {"source": "tg", "niche": "electric_plumbing", "niche_label": "Электрик / сантехник / тёплый пол / муж на час", "chat_title": "ЖК РУСЬ Жильцы", "area": "Екатеринбург", "date_str": "20.12 15:35", "summary": "Ищет мастера по ремонту стиральных машин", "text": "Соседи, добрый день! Подскажите пожалуйста, в нашем ЖК есть мастера по стиральным машинам? Либо есть у кого-то контакт хорошего специалиста"}, {"source": "tg", "niche": "furniture", "niche_label": "Мебель / кухни / сборка", "chat_title": "ЖК УТЁС ПИК, Екатеринбург Соседи", "area": "Екатеринбург", "date_str": "20.12 14:36", "summary": "Спрашивает цену вырезать отверстие в столешнице", "text": "Здравствуйте 🌸 Кто знает сколько стоит сделать в столешнице для раковины дыру?"}, {"source": "vk", "niche": "electric_plumbing", "niche_label": "Электрик / сантехник / тёплый пол / муж на час", "chat_title": "Халтура Екатеринбург Шабашка", "area": "Екатеринбург (заказы)", "date_str": "20.12 14:30", "summary": "Прочистить забившуюся трубу под раковиной", "text": "Здравствуйте, дома под раковиной забилась труба,нужно прочистить,цена?"}, {"source": "vk", "niche": "electric_plumbing", "niche_label": "Электрик / сантехник / тёплый пол / муж на час", "chat_title": "Кольцово и Новокольцовский районы", "area": "Кольцово", "date_str": "20.12 14:25", "summary": "Ищет мастера по стиральным машинам", "text": "Всем привет. Есть у кого нибудь знакомый мастер по стиральным машинкам?!"}, {"source": "tg", "niche": "furniture", "niche_label": "Мебель / кухни / сборка", "chat_title": "ЖК Основинские кварталы / Основная", "area": "Пионерский", "date_str": "20.12 13:59", "summary": "Ищет сборщика мебели, шкаф и кровать", "text": "Соседи, добрый день, у кого есть контакты сборщика мебели(шкаф, кровать), поделитесь пжл!)"}, {"source": "vk", "niche": "renovation", "niche_label": "Ремонт квартир / плитка / отделка", "chat_title": "Шабашка Екатеринбург Халтура Работа", "area": "Екатеринбург (заказы)", "date_str": "20.12 11:25", "summary": "Нужен ремонт ванной комнаты", "text": "Нужен ремонт ванной комнаты!"}, {"source": "vk", "niche": "renovation", "niche_label": "Ремонт квартир / плитка / отделка", "chat_title": "Шабашка Екатеринбург Халтура Работа", "area": "Екатеринбург (заказы)", "date_str": "19.12 20:40", "summary": "Спрашивает цену побелки потолков в садике", "text": "Сколько будет стоить побелить потолки в садике?"}, {"source": "max", "niche": "renovation", "niche_label": "Ремонт квартир / плитка / отделка", "chat_title": "Предложка Екатеринбург (Шабашка)", "area": "Екатеринбург", "date_str": "19.12 19:15", "summary": "Ищет бригаду на полусухую стяжку 4000 м²", "text": "Нужна бригада на полусухую стяжку , академ есть 4тыс кв метров оплата по этажно, по цене в личку"}, {"source": "tg", "niche": "electric_plumbing", "niche_label": "Электрик / сантехник / тёплый пол / муж на час", "chat_title": "ЖК МАЛАХИТ | ЖБИ | Екатеринбург", "area": "ЖБИ", "date_str": "19.12 18:54", "summary": "Ищет электрика", "text": "а есть электрики?"}, {"source": "vk", "niche": "electric_plumbing", "niche_label": "Электрик / сантехник / тёплый пол / муж на час", "chat_title": "Халтура Екатеринбург | Работа", "area": "Екатеринбург (заказы)", "date_str": "19.12 16:59", "summary": "Перенос раковины, установка ванны и смесителя", "text": "Здравствуйте, нужно перенести раковину в санузле на другую стену и установить ванну акриловую прямоугольную и смеситель Цена и когда сможете? Екатеринбург сортировка #х_сантех"}, {"source": "vk", "niche": "electric_plumbing", "niche_label": "Электрик / сантехник / тёплый пол / муж на час", "chat_title": "Шабашка Екатеринбург Халтура Работа", "area": "Екатеринбург (заказы)", "date_str": "19.12 11:50", "summary": "Нужен мастер врезать замок в межкомнатную дверь", "text": "Сделать замок у межкомнатной двери Цена?"}, {"source": "vk", "niche": "renovation", "niche_label": "Ремонт квартир / плитка / отделка", "chat_title": "Шабашка Екатеринбург Халтура Работа", "area": "Екатеринбург (заказы)", "date_str": "18.12 19:40", "summary": "Покрасить потолок 25 м², ищет мастера", "text": "Покрасить потолок (площадь 25 метров). В субботу или воскресенье. Цена?"}, {"source": "vk", "niche": "electric_plumbing", "niche_label": "Электрик / сантехник / тёплый пол / муж на час", "chat_title": "Шабашка Екатеринбург Халтура Работа", "area": "Екатеринбург (заказы)", "date_str": "18.12 14:10", "summary": "Ищет электрика подключить плиту", "text": "Нужно подключить электрическую плиту . провод выведен из стены. Под ключ за сколько кто сделает?"}, {"source": "vk", "niche": "renovation", "niche_label": "Ремонт квартир / плитка / отделка", "chat_title": "Шабашка Екатеринбург Халтура Работа", "area": "Екатеринбург (заказы)", "date_str": "18.12 10:33", "summary": "Требуется штукатур-маляр на объект", "text": "Требуется Штукатур-маляр! Смена 5000/ смена. Ул.Ботаническая,30. [телефон скрыт в демо] Андрей"}, {"source": "vk", "niche": "cleaning", "niche_label": "Клининг / химчистка / окна", "chat_title": "Шабашка Екатеринбург Халтура Работа", "area": "Екатеринбург (заказы)", "date_str": "18.12 10:20", "summary": "Нужна уборка гаража, спрашивает цену", "text": "Нужны ребята для уборке в гараже сколько будет стоить?"}, {"source": "vk", "niche": "electric_plumbing", "niche_label": "Электрик / сантехник / тёплый пол / муж на час", "chat_title": "Шабашка Екатеринбург Халтура Работа", "area": "Екатеринбург (заказы)", "date_str": "17.12 18:10", "summary": "Разводка электрики 160 м², 40 точек", "text": "Сделать разводку электрике в нежилом помещении 160 квадратов. 40 точек света и розеток. Без широты в гофре. Цена?"}, {"source": "tg", "niche": "electric_plumbing", "niche_label": "Электрик / сантехник / тёплый пол / муж на час", "chat_title": "ЖК «Парк столиц» | Екб", "area": "Автовокзал / Юг-Центр", "date_str": "17.12 16:33", "summary": "Ищет сантехника по рекомендации", "text": "Добрый день! Может кто то может порекомендовать грамотного сантехника?)"}, {"source": "vk", "niche": "electric_plumbing", "niche_label": "Электрик / сантехник / тёплый пол / муж на час", "chat_title": "Шабашка Екатеринбург Халтура Работа", "area": "Екатеринбург (заказы)", "date_str": "17.12 13:40", "summary": "Электромонтаж в квартире: 12 розеток", "text": "Требуется электромонтаж по квартире, 12 розеток, проводка, автоматы и т.д."}, {"source": "vk", "niche": "renovation", "niche_label": "Ремонт квартир / плитка / отделка", "chat_title": "Шабашка Екатеринбург Халтура Работа", "area": "Екатеринбург (заказы)", "date_str": "17.12 11:25", "summary": "Поклеить обои 25 м² и плинтуса", "text": "Кто сможет поклеить обои (25 кв.) и прибить плинтуса."}, {"source": "vk", "niche": "ceilings", "niche_label": "Натяжные потолки", "chat_title": "Шабашка Екатеринбург Халтура Работа", "area": "Екатеринбург (заказы)", "date_str": "16.12 19:10", "summary": "Натяжной потолок 18 м², серый глянец", "text": "Сделать натяжной потолок в каартире-студии.. примерно 18метров. Нужен серый глянец. Цена вопроса"}, {"source": "vk", "niche": "renovation", "niche_label": "Ремонт квартир / плитка / отделка", "chat_title": "Шабашка Екатеринбург Халтура Работа", "area": "Екатеринбург (заказы)", "date_str": "16.12 17:25", "summary": "Обшить стены гаража ламинатом", "text": "Кто сможет обшить стены внутри гаража 15м2 ламинатом б/у. Ваша цена за работу"}, {"source": "vk", "niche": "electric_plumbing", "niche_label": "Электрик / сантехник / тёплый пол / муж на час", "chat_title": "Шабашка Екатеринбург | Халтура | Работа", "area": "Екатеринбург (заказы)", "date_str": "16.12 17:17", "summary": "Собрать короб после сантехников", "text": "Нужно собрать короб после сантехников сколько будет стоить?"}, {"source": "vk", "niche": "renovation", "niche_label": "Ремонт квартир / плитка / отделка", "chat_title": "Шабашка Екатеринбург Халтура Работа", "area": "Екатеринбург (заказы)", "date_str": "16.12 14:45", "summary": "Укладка керамогранита 18 м² на пол", "text": "Положить керамогранит 400х400 18м2 по полу (коридор, кухня). Стоимость?"}, {"source": "vk", "niche": "furniture", "niche_label": "Мебель / кухни / сборка", "chat_title": "Халтура • Работа • Подработка • Екб", "area": "Екатеринбург (заказы)", "date_str": "16.12 13:56", "summary": "Повесить кухонный шкаф и шкаф для вещей", "text": "Мне нужно собрать и повесить один навесной кухонный шкаф (кухня сама собрана, нужен дополнительный шкаф) и шкаф для хранения вещей Сколько будет стоить работа?"}, {"source": "tg", "niche": "electric_plumbing", "niche_label": "Электрик / сантехник / тёплый пол / муж на час", "chat_title": "ЧАТ Арамиль_Инфо", "area": "Арамиль", "date_str": "15.12 19:55", "summary": "Полное ТО и диагностика отопления/котла в частном доме", "text": "Здравствуйте! Нужно провести полное техническое обслуживание системы отопления частного дома перед зимой. Что необходимо проверить и сделать: 1. Диагностика котла и настройка режимов работы. 2. Проверка давления в системе отопления. 3. Проверка расширительного бака. 4. Проверка циркуляционного насоса. 5. Проверка и очистка фильтров. 6. Проверка герметичности всех соединений. 7. Проверка и развоздушивание радиаторов при необходимости. 8. Проверка равномерности прогрева всех батарей. 9. Проверка автоматики и безопасности котла. 10. Проверка дымохода и газовой части в рамках вашей компетенции. Нужна полная диагностика с устранением выявленных неисправностей и настройкой системы. Есть тут кто может проверит все?"}, {"source": "tg", "niche": "renovation", "niche_label": "Ремонт квартир / плитка / отделка", "chat_title": "ЖК Азина, 16 СОСЕДИ, Екатеринбург", "area": "Центр / Вокзальный", "date_str": "15.12 15:29", "summary": "Нужны контакты мастера на тёплый пол на балконе", "text": "А дайте контакты мастера на будущее, я тоже хочу теплый пол на балконе"}, {"source": "tg", "niche": "furniture", "niche_label": "Мебель / кухни / сборка", "chat_title": "Наш «Солнечный» Екб / Чат", "area": "Солнечный", "date_str": "15.12 14:54", "summary": "Ищет мебельщиков, нужен шкаф", "text": "Здравствуйте! Подскажите, пожалуйста ,мебельщиков приличных.нужен шкаф"}, {"source": "tg", "niche": "renovation", "niche_label": "Ремонт квартир / плитка / отделка", "chat_title": "ЖК Азина, 16 СОСЕДИ, Екатеринбург", "area": "Центр / Вокзальный", "date_str": "15.12 14:40", "summary": "Укладка плитки на лоджии 2,5 м² (предложили 20к)", "text": "Соседи, кому делали местные строители плитку на лоджию? Сколько взяли? Можно в лс Мне ща лоджию 2,5 квадрата предложили сделать за 20к. Все материалы у них есть"}, {"source": "tg", "niche": "ceilings", "niche_label": "Натяжные потолки", "chat_title": "ЖК Азина, 16 СОСЕДИ, Екатеринбург", "area": "Центр / Вокзальный", "date_str": "15.12 09:50", "summary": "Нужен натяжной потолок в санузле", "text": "Ольга, здравствуйте. Мне нужен потолок в санузле. Вроде есть мастер. Вам когда нужно?"}, {"source": "tg", "niche": "cleaning", "niche_label": "Клининг / химчистка / окна", "chat_title": "Академический Чат", "area": "Академический", "date_str": "14.12 17:02", "summary": "Ищет клининг-бригаду примерно на 3 человек", "text": "Соседи, кто-то знает адекватную клининг-контору? (желательно именно контору, так как задач примерно на трёх человек и маленькая хрупкая одиночка тут явно не справится) Спасибо!"}, {"source": "tg", "niche": "furniture", "niche_label": "Мебель / кухни / сборка", "chat_title": "ЖК Азина, 16 СОСЕДИ, Екатеринбург", "area": "Центр / Вокзальный", "date_str": "13.12 20:15", "summary": "Ищет сборщика кухонь", "text": "Соседи, добрый вечер! Есть сборщики кухонь?"}, {"source": "tg", "niche": "electric_plumbing", "niche_label": "Электрик / сантехник / тёплый пол / муж на час", "chat_title": "ЖК Азина, 16 СОСЕДИ, Екатеринбург", "area": "Центр / Вокзальный", "date_str": "13.12 17:02", "summary": "Электрик: увеличить количество розеток без замены проводки", "text": "Соседи, кто то уже делал электрику? Без замены проводки есть возможность увеличить количество розеток? Какое сечение у кабеля?"}, {"source": "tg", "niche": "electric_plumbing", "niche_label": "Электрик / сантехник / тёплый пол / муж на час", "chat_title": "Косулино честный чат", "area": "Косулино", "date_str": "12.12 18:14", "summary": "Ищет электрика в Косулино", "text": "Вечер добрый👋Электрики в чате есть?"}, {"source": "tg", "niche": "renovation", "niche_label": "Ремонт квартир / плитка / отделка", "chat_title": "Шаумяна, 6 ЖК Южные кварталы. Соседи", "area": "Автовокзал / Юг-Центр", "date_str": "12.12 10:34", "summary": "Ремонт студии 32 м², просит контакты мастеров", "text": "Кто ни буть есть из 9 секции, студия 32 квадрата? Начинали делать ремонт? Либо может кого посоветовать?"}, {"source": "tg", "niche": "ceilings", "niche_label": "Натяжные потолки", "chat_title": "ЖК Азина, 16 СОСЕДИ, Екатеринбург", "area": "Центр / Вокзальный", "date_str": "11.12 22:56", "summary": "Нужен натяжной потолок в санузле (объединяется с соседями)", "text": "Мне тоже потолок нужен, поддерживаю вас"}, {"source": "tg", "niche": "ceilings", "niche_label": "Натяжные потолки", "chat_title": "ЖК Азина, 16 СОСЕДИ, Екатеринбург", "area": "Центр / Вокзальный", "date_str": "11.12 22:32", "summary": "Ищет мастера на натяжные потолки (объединение соседей)", "text": "Соседи кто потолки будет делать? Я подумала, может если объединиться, они дешевле возьмут) очень много хотят за потолок в санузле"}]}, "chel": {"code": "chel", "name": "Челябинск", "name_gen": "Челябинска", "name_loc": "Челябинске", "tg": 64, "vk": 93, "max": 12, "total": 169, "utm": "chel_demo", "leads": [{"source": "vk", "niche": "renovation", "niche_label": "Ремонт квартир / плитка / отделка", "chat_title": "Шабашка Челябинск", "area": "Челябинск (шабашка / заказы)", "date_str": "20.12 18:48", "summary": "Демонтаж линолеума и штукатурки", "text": "Нужны 2 работника частично, содрать, линолеум, пороги, Отбить штукатурку с комнаты она на соплях, выкинуть мусор.на помойку она 2 метра Оставить кв чистой."}, {"source": "vk", "niche": "electric_plumbing", "niche_label": "Электрик / сантехник / тёплый пол / муж на час", "chat_title": "Шабашка | Работа | Челябинск", "area": "Челябинск (заказы)", "date_str": "20.12 18:38", "summary": "Врезка полотенцесушителя в полипропилен", "text": "Здравствуйте господа сантехники.вопрос к вам. Врезать Полотенчик змейка В полипропилен ,старого уже нет стоит вставка(полипропилен ,d40) напрямую Цена за работу? Ленинский район"}, {"source": "vk", "niche": "cleaning", "niche_label": "Клининг / химчистка / окна", "chat_title": "Шабашка | Работа | Челябинск", "area": "Челябинск (заказы)", "date_str": "20.12 15:59", "summary": "Нужна уборка коммерческого помещения", "text": "Нужна уборка помещение коммерческого.Пропылесосить,помыть полы. [телефон скрыт в демо] Кирилл."}, {"source": "vk", "niche": "electric_plumbing", "niche_label": "Электрик / сантехник / тёплый пол / муж на час", "chat_title": "Шабашка Челябинск", "area": "Челябинск (шабашка / заказы)", "date_str": "20.12 12:10", "summary": "Сделать замок у межкомнатной двери", "text": "Сделать замок у межкомнатной двери Цена?"}, {"source": "vk", "niche": "electric_plumbing", "niche_label": "Электрик / сантехник / тёплый пол / муж на час", "chat_title": "Шабашка Челябинск", "area": "Челябинск (шабашка / заказы)", "date_str": "19.12 19:08", "summary": "Ищет электрика: электромонтаж по квартире", "text": "Требуется электромонтаж по квартире, 12 розеток, проводка, автоматы и т.д."}, {"source": "vk", "niche": "renovation", "niche_label": "Ремонт квартир / плитка / отделка", "chat_title": "ШАБАШКА, РАБОТА, ПОДРАБОТКА ЧЕЛЯБИНСК", "area": "Челябинск (шабашка / заказы)", "date_str": "19.12 18:38", "summary": "Нужен рабочий сломать потолок из гипсокартона", "text": "Нужен 1 человек, разломать потолок из гипсокартона на сегодня завтра"}, {"source": "vk", "niche": "renovation", "niche_label": "Ремонт квартир / плитка / отделка", "chat_title": "Подработка в Челябинске | Работа | Халтура", "area": "Челябинск (заказы)", "date_str": "19.12 16:57", "summary": "Демонтаж плитки, стяжка, плитка, сантехника", "text": "Добрый день, нужно демонтировать старую плитку на полу сделать наливной пол , сделать короб на канализацию , проштрабить под сантехнику И поклеить плитку.размер 3.5 кВ по полу , какая цена под ключ ? Установить ванну и раковину Цена"}, {"source": "vk", "niche": "renovation", "niche_label": "Ремонт квартир / плитка / отделка", "chat_title": "Шабашка | Работа | Челябинск", "area": "Челябинск (заказы)", "date_str": "19.12 13:12", "summary": "Нужны 2 работника на демонтаж в квартире", "text": "Ленинский, ул Чайкиной 11 Нужны 2 работника частично, содрать, линолеум, пороги, Отбить штукатурку с комнаты, она на соплях, выкинуть мусор.оставить чистымы полы, (мыть не нужно) просто чистые, без мусора и куча пыли . помойка 2 метра. За сегодня справиться реально. Видео в личку скину там подробно видно, работы много, все постепенно."}, {"source": "vk", "niche": "renovation", "niche_label": "Ремонт квартир / плитка / отделка", "chat_title": "Шабашка | Работа | Челябинск", "area": "Челябинск (заказы)", "date_str": "18.12 18:50", "summary": "Нужен человек отбить штукатурку 16 м²", "text": "На завтра нужен 1 человек отдолбить штукатурку 16 кв.м., мусор собрать в мешки и вывезти на мусорку. Район ДК Колющенко. Оплата 3000."}, {"source": "vk", "niche": "furniture", "niche_label": "Мебель / кухни / сборка", "chat_title": "Шабашка | Работа | Челябинск", "area": "Челябинск (заказы)", "date_str": "17.12 20:15", "summary": "Сборка кухонного гарнитура и перенос розетки", "text": "Здравствуйте. Нужно собрать и установить кухонный гарнитур,только низ. Угловая 2.90. Столешница вырезать под мойку и плиту 2 конфорки. Перенести розетку с середины стены вниз под духовку и микроволновку просто наружная будет. Привелегия. Пишите цену. Из инструментов только шуруповерт."}]}};
     const niches = {"electric_plumbing": "Электрик / сантехник / тёплый пол / муж на час", "ceilings": "Натяжные потолки", "renovation": "Ремонт квартир / плитка / отделка", "cleaning": "Клининг / химчистка / окна", "furniture": "Мебель / кухни / сборка"};
+    const botHandle = "parser_jk_bot";
+    const urlCity = new URLSearchParams(window.location.search).get('city');
+    let activeCity = (urlCity && cities[urlCity]) ? urlCity : 'ekb';
     let activeNiche = 'all';
 
+    const cityTabsEl = document.getElementById('cityTabs');
+    const heroTitleEl = document.getElementById('heroTitle');
+    const kpiSrcLabelEl = document.getElementById('kpiSrcLabel');
+    const kpiSrcValEl = document.getElementById('kpiSrcVal');
+    const kpiSrcSubEl = document.getElementById('kpiSrcSub');
+    const botCtaEl = document.getElementById('botCta');
+    const howSourcesEl = document.getElementById('howSources');
+    const howLimitEl = document.getElementById('howLimit');
     const chipsEl = document.getElementById('chips');
     const listEl = document.getElementById('list');
     const searchEl = document.getElementById('search');
@@ -259,7 +304,49 @@
       return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
+    function currentCityObj() {
+      return cities[activeCity] || cities.ekb;
+    }
+
+    function renderCityTabs() {
+      const keys = Object.keys(cities);
+      if (keys.length < 2) return;
+      cityTabsEl.innerHTML = keys.map(k => {
+        const c = cities[k];
+        return `<button type="button" class="city-tab ${activeCity === k ? 'active' : ''}" data-c="${k}">${esc(c.name)} (${c.total})</button>`;
+      }).join('');
+      cityTabsEl.querySelectorAll('.city-tab').forEach(btn => {
+        btn.onclick = () => {
+          activeCity = btn.dataset.c;
+          activeNiche = 'all';
+          syncHeader();
+          renderCityTabs();
+          renderChips();
+          renderList();
+        };
+      });
+    }
+
+    function syncHeader() {
+      const c = currentCityObj();
+      const chParts = [c.tg + ' TG'];
+      if (c.vk > 0) chParts.push(c.vk + ' ВК');
+      if (c.max > 0) chParts.push(c.max + ' MAX');
+      const channelsTitle = (c.max > 0 && c.vk > 0)
+        ? 'чатов ЖК, групп ВК и MAX'
+        : (c.vk > 0 ? 'чатов ЖК и групп ВК' : 'чатов ЖК');
+
+      heroTitleEl.textContent = `Живые заявки из ${channelsTitle} ${c.name_gen}`;
+      kpiSrcLabelEl.textContent = `Источников (${c.name})`;
+      kpiSrcValEl.textContent = String(c.total);
+      kpiSrcSubEl.textContent = chParts.join(' · ');
+      botCtaEl.href = `https://t.me/${botHandle}?start=${c.utm}`;
+      howSourcesEl.textContent = `Как только человек в одном из ${c.total} подключённых чатов и групп ${c.name_gen} ищет мастера или просит контакт по рекомендации, бот за пару минут присылает карточку заказа вам в Telegram.`;
+      howLimitEl.textContent = `На одно направление в ${c.name_loc} подключается максимум 1–2 мастера, чтобы исполнители не толкались за один заказ.`;
+    }
+
     function renderChips() {
+      const leads = currentCityObj().leads || [];
       const counts = {};
       for (const l of leads) counts[l.niche] = (counts[l.niche] || 0) + 1;
       const items = [['all', 'Все (' + leads.length + ')']];
@@ -267,7 +354,7 @@
         items.push([k, label + ' (' + (counts[k] || 0) + ')']);
       }
       chipsEl.innerHTML = items.map(([k, txt]) =>
-        `<button class="chip ${activeNiche === k ? 'active' : ''}" data-k="${k}">${esc(txt)}</button>`
+        `<button type="button" class="chip ${activeNiche === k ? 'active' : ''}" data-k="${k}">${esc(txt)}</button>`
       ).join('');
       chipsEl.querySelectorAll('.chip').forEach(btn => {
         btn.onclick = () => { activeNiche = btn.dataset.k; renderChips(); renderList(); };
@@ -275,6 +362,7 @@
     }
 
     function renderList() {
+      const leads = currentCityObj().leads || [];
       const q = searchEl.value.toLowerCase().trim();
       const filtered = leads.filter(l => {
         if (activeNiche !== 'all' && l.niche !== activeNiche) return false;
@@ -284,7 +372,7 @@
           || (l.summary || '').toLowerCase().includes(q);
       });
       if (!filtered.length) {
-        listEl.innerHTML = '<div class="card" style="text-align:center;color:#6B7280;">По этому фильтру заявок пока нет.</div>';
+        listEl.innerHTML = '<div class="card" style="text-align:center;color:#6B7280;">По этому фильтру в текущем срезе заявок пока нет. Полная подборка примеров по каждой нише доступна прямо в боте @' + esc(botHandle) + '.</div>';
         return;
       }
       listEl.innerHTML = filtered.map(l => `
@@ -307,6 +395,8 @@
     }
 
     searchEl.oninput = renderList;
+    renderCityTabs();
+    syncHeader();
     renderChips();
     renderList();
   </script>
